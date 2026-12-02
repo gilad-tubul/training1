@@ -51,7 +51,7 @@ class TestReadCsv(unittest.TestCase):
         self.assertEqual(rows[0][1].category, "for-a1")
 
     def test_excel_byte_order_mark_is_ignored(self):
-        [(_, item)] = read("﻿sku,name,quantity,price\nW1,Widget,4,2.5\n")
+        [(_, item)] = read("\ufeffsku,name,quantity,price\nW1,Widget,4,2.5\n")
         self.assertEqual(item.sku, "W1")
 
     def test_blank_lines_are_skipped(self):

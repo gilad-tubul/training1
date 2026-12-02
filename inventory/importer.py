@@ -22,7 +22,7 @@ def read_csv(file, default_category=lambda sku: "general"):
     reader = csv.DictReader(file, restkey=_EXTRA)
     if reader.fieldnames is None:
         raise ValueError("header: missing, the file is empty")
-    reader.fieldnames = header = [h.lstrip("﻿").strip().lower() for h in reader.fieldnames]
+    reader.fieldnames = header = [h.lstrip("\ufeff").strip().lower() for h in reader.fieldnames]
     _check_header(header)
 
     rows, first_seen = [], {}
