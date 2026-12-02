@@ -11,6 +11,10 @@ works through, so fix only what the user asks for and mention anything else you 
 ## Rules
 
 - Never push directly to `main`. Do all work on a branch and push that branch.
+  A `PreToolUse` hook (`.claude/hooks/block_push_to_main.py`, registered in
+  `.claude/settings.json`) enforces this for Claude's Bash commands, including `main`/`master`
+  refspecs, `--all`/`--mirror`, and a bare `git push` while on `main`. Its tests are in
+  `tests/test_hooks.py`.
 
 ## Commands
 
